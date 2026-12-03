@@ -1,0 +1,428 @@
+:root{
+    --fundo: #1d1d20;
+    --card: #26262b;
+    --borda: #34343a;
+    --amarelo: #ffc800;
+    --texto: #f4f4f4;
+    --suave: #a9a9b1;
+    --escuro: #151517;
+    --pad: max(24px, calc((100% - 1120px) / 2));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Barlow", Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h4,
+.subtitulo,
+.Acelerado p {
+    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+:focus-visible {
+    outline: 3px solid var(--amarelo);
+    outline-offset: 3px;
+}
+
+/* ---------- Cabeçalho ---------- */
+header {
+    background: var(--fundo);
+}
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px var(--pad);
+}
+
+.navegacao::before {
+    content: "FIALHO";
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    color: var(--amarelo);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;/* tira as bolinhas*/
+}
+
+.menu a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto);
+    transition: color 0.2s;
+}
+
+.menu a:hover {
+    color: var(--amarelo);
+}
+
+.menu li:last-child a {
+    background: var(--amarelo);
+    color: var(--escuro);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.menu li:last-child a:hover {
+    color: var(--escuro);
+    filter: brightness(1.08);
+}
+
+/* ---------- Início (hero) ---------- */
+section.inicio {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 40px var(--pad) 0;
+    gap: 0 14px;
+}
+
+.conteiner {
+    flex-basis: 100%;
+    margin-bottom: 26px;
+}
+
+a.botao.inicio {
+    display: inline-block;
+    border: 1px solid var(--amarelo);
+    color: var(--amarelo);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* o .texto some como caixa para os filhos entrarem direto no flex do hero */
+.texto {
+    display: contents;
+}
+
+.subtitulo {
+    flex-basis: 100%;
+    padding-right: calc(100% - 560px);
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    color: var(--texto);
+}
+.pagina .titulo p,
+.Depoimentos .titulo p {
+    color: var(--amarelo);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+
+section.inicio h1 {
+    flex-basis: 100%;
+    padding-right: calc(100% - 560px);
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    color: var(--amarelo);
+    margin-bottom: 22px;
+}
+
+section.inicio .texto > p:not(.subtitulo) {
+    flex-basis: 100%;
+    padding-right: calc(100% - 440px);
+    color: var(--suave);
+    margin-bottom: 26px;
+}
+
+.botao-inicio {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border: 2px solid var(--amarelo);
+    background: var(--amarelo);
+    color: var(--escuro);
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.botao-inicio + .botao-inicio {
+    background: transparent;
+    color: var(--texto);
+    border-color: var(--texto);
+}
+
+.botao-inicio:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+/* Faixa amarela "Gelado Abriu Acelerado Fialho" (largura total da tela) */
+.Acelerado {
+    flex-basis: 100%;
+    margin-top: 56px;
+    background: var(--amarelo);
+    color: var(--escuro);
+    padding: 14px 0;
+    text-align: center;
+    box-shadow: 0 0 0 100vmax var(--amarelo);
+    clip-path: inset(0 -100vmax);
+}
+
+.Acelerado p {
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    word-spacing: 3rem;
+}
+
+/* Lata dentro do círculo amarelo */
+
+section.inicio .imagem {
+    position: absolute;
+    right: var(--pad);
+    top: 60px;
+    width: min(36vw, 400px);
+    aspect-ratio: 1;
+}
+
+/* camada de trás: o círculo */
+section.inicio .imagem::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--amarelo);
+    border: 6px solid var(--escuro);
+}
+
+
+section.inicio .imagem::after {
+    content: "";
+    position: absolute;
+    inset: -12% 0;
+    background: url("assets/lata.png") center / contain no-repeat;
+}
+
+section.inicio .imagem a {
+    display: none;
+}
+
+/* ---------- Feito pra quem não para ---------- */
+section.pagina,
+section.sabor,
+section.Depoimentos {
+    padding: 80px var(--pad);
+}
+
+.titulo h1 {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    color: var(--texto);
+}
+
+section.pagina .titulo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 28px 24px;
+}
+
+.card img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    margin-bottom: 16px;
+}
+
+.card h4 {
+    font-size: 1.5rem;
+    color: var(--amarelo);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--suave);
+    font-size: 0.95rem;
+}
+
+/* ---------- Sabor ---------- */
+section.sabor {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) 1.2fr;
+    column-gap: 56px;
+    align-items: center;
+}
+
+section.sabor .imagem {
+    grid-row: 1 / span 3;
+    background: var(--amarelo);
+    border: 5px solid var(--escuro);
+    border-radius: 100px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 12%;
+}
+
+section.sabor .imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+section.sabor .titulo {
+    align-self: end;
+    margin-bottom: 16px;
+}
+
+section.sabor > p {
+    color: var(--suave);
+    max-width: 60ch;
+}
+
+/* ---------- Depoimentos ---------- */
+section.Depoimentos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+section.Depoimentos .titulo {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+section.Depoimentos .cards {
+    display: contents;
+}
+
+section.Depoimentos .card {
+    background: transparent;
+    min-height: 140px;
+}
+
+/* ---------- Chamada final ---------- */
+section.chamada {
+    background: var(--amarelo);
+    color: var(--escuro);
+    padding: 72px var(--pad);
+    text-align: center;
+}
+
+section.chamada .titulo h1 {
+    color: var(--escuro);
+    margin-bottom: 12px;
+}
+
+section.chamada .titulo p {
+    max-width: 46ch;
+    margin: 0 auto 24px;
+    font-weight: 500;
+}
+
+section.chamada input {
+    width: min(320px, 100%);
+    padding: 12px 18px;
+    border: 2px solid var(--escuro);
+    border-radius: 999px;
+    background: #fff;
+    font: inherit;
+}
+
+section.chamada button {
+    padding: 12px 24px;
+    margin-left: 8px;
+    border: 2px solid var(--escuro);
+    border-radius: 999px;
+    background: var(--escuro);
+    color: var(--amarelo);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ---------- Celular / tablet ---------- */
+@media (max-width: 860px) {
+    .menu li:not(:last-child) {
+        display: none;
+    }
+section.inicio .imagem {
+    position: relative;
+    top: auto;
+    right: auto;
+    order: -1;
+    width: min(70vw, 320px);
+    margin: 40px auto 60px;
+}
+
+    .conteiner {
+        order: -2;
+    }
+
+    .cards,
+    section.Depoimentos {
+        grid-template-columns: 1fr;
+    }
+
+    section.sabor {
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+    }
+
+    section.sabor .imagem {
+        grid-row: auto;
+        max-width: 280px;
+    }
+
+    .Acelerado p {
+        word-spacing: 1rem;
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
